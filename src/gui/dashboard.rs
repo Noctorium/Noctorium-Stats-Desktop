@@ -30,6 +30,7 @@ struct Page<'a> {
 
 pub fn show(ui: &mut Ui, app: &mut App, actions: &mut Vec<Action>) {
     let mark = app.mark().id();
+    let classic = app.settings.classic_icon;
     let (now, zone) = (app.now(), app.zone);
     let service = app.service.clone();
     let newer = app.newer.clone();
@@ -38,7 +39,7 @@ pub fn show(ui: &mut Ui, app: &mut App, actions: &mut Vec<Action>) {
     };
     let page = Page { board, now, zone };
 
-    top_bar(ui, &page, mark, actions);
+    top_bar(ui, &page, mark, classic, actions);
 
     egui::ScrollArea::vertical()
         .auto_shrink(false)
@@ -69,7 +70,13 @@ pub fn show(ui: &mut Ui, app: &mut App, actions: &mut Vec<Action>) {
         });
 }
 
-fn top_bar(ui: &mut Ui, page: &Page, mark: egui::TextureId, actions: &mut Vec<Action>) {
+fn top_bar(
+    ui: &mut Ui,
+    page: &Page,
+    mark: egui::TextureId,
+    classic: bool,
+    actions: &mut Vec<Action>,
+) {
     let board = page.board;
     egui::Frame::new()
         .fill(PANEL)
@@ -89,6 +96,15 @@ fn top_bar(ui: &mut Ui, page: &Page, mark: egui::TextureId, actions: &mut Vec<Ac
                     ui.spacing_mut().item_spacing.x = 10.0;
                     if theme::secondary(ui, "Sign out").clicked() {
                         actions.push(Action::SignOut);
+                    }
+                    let other = if classic { "New icon" } else { "Classic icon" };
+                    if theme::secondary(ui, other)
+                        .on_hover_text(
+                            "The app's icon: the new purple drawing, or the classic winged picture",
+                        )
+                        .clicked()
+                    {
+                        actions.push(Action::AppIcon(!classic));
                     }
                     let busy = board.pending.contains(&board.range);
                     let refresh = theme::secondary(

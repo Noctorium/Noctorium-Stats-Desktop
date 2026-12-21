@@ -465,7 +465,7 @@ fn never_played(ui: &mut Ui, actions: &mut Vec<Action>) {
         });
         let steps = [
             ("1", "Open Noctorium and sign in to this same account."),
-            ("2", "Play something: YouTube Music, SoundCloud, Spotify, Bandcamp, VK, or your own files."),
+            ("2", "Play something: YouTube Music, SoundCloud, Spotify, Bandcamp, Apple Music, Deezer, Tidal, or your own files."),
             ("3", "Come back here and refresh."),
         ];
         let width = ui.available_width().min(520.0);

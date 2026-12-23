@@ -34,14 +34,13 @@ it asks again.
 
 | | Windows | macOS | Linux |
 | --- | --- | --- | --- |
-| The sign-in | Credential Manager | the login Keychain | the Secret Service (GNOME Keyring, KWallet) |
+| The sign-in | Credential Manager | the login Keychain | `sign-in.json` in the settings folder, readable only by you |
 | Settings | `%APPDATA%\Noctorium Stats` | `~/Library/Application Support/Noctorium Stats` | `~/.config/noctorium-stats` |
 | The figures last fetched | `%LOCALAPPDATA%\Noctorium Stats` | `~/Library/Caches/Noctorium Stats` | `~/.cache/noctorium-stats` |
 
 The sign-in is a token that opens your account, so it goes into the system's own store for secrets, under
-"Noctorium Stats". A desktop without one -- a bare window manager, say, with no keyring running -- still
-gets signed in: the token goes into `sign-in.json` in the settings folder instead, readable only by you,
-and the window says so at the bottom of the page. Settings hold the range you last looked at and the
+"Noctorium Stats". On Linux, or where that store cannot
+be reached, it goes into `sign-in.json` in the settings folder instead, readable only by you. Settings hold the range you last looked at and the
 address you last signed in with, never the token.
 
 | Variable | |
